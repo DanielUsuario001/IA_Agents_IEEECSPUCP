@@ -2,39 +2,139 @@
 #  .gitignore — IEEE CS PUCP AI Agents Course
 # ═══════════════════════════════════════════════════════════════
 
-# Secrets & Local Config
+# 🔐 SECRETS & SENSITIVE DATA
+# ──────────────────────────────────────────────────────────────
 .env
 .env.local
-*.env
+.env.*.local
+.env.production.local
+!.env.example
+!.env.*.example
 
-# Python
+# Real user conversations (keep example conversations)
+conversaciones/*.json
+!conversaciones/example_*.json
+!conversaciones/.gitkeep
+
+# API Keys and Secrets in files
+*.secret
+secrets/
+private/
+
+# 🐍 PYTHON
+# ──────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
 .venv/
 env/
 venv/
+ENV/
+env.bak/
+venv.bak/
 .env/
+
+# Testing & Coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.hypothesis/
 
-# Node.js
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.pdb
+
+# Compiled Python files
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# 🌐 NODE.JS / FRONTEND
+# ──────────────────────────────────────────────────────────────
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.npm
+.yarn
+.yarn/cache
 
-# OS Files
+# 💻 IDE & EDITOR
+# ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# 📦 OS FILES
+# ──────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+.AppleDouble
+.LSOverride
+.windows
 
-# VS Code
-.vscode/
+# 📄 LOG FILES
+# ──────────────────────────────────────────────────────────────
+*.log
+logs/
 
-# Local data (Descargas temporales de PDFs)
+# 📥 DOWNLOADS & TEMP FILES
+# ──────────────────────────────────────────────────────────────
 *.pdf
-!Workshops AI Agents & LLM.pdf
+!Workshops\ AI\ Agents\ \&\ LLM.pdf
 descarga_temp_*.pdf
 brain_data_*.pdf
+temp/
+tmp/
+
+# 🔍 LARGE FILES
+# ──────────────────────────────────────────────────────────────
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# 📊 DATA & MODELS
+# ──────────────────────────────────────────────────────────────
+*.pkl
+*.pickle
+*.joblib
+models/
+data/
+!data/example_*
+!data/.gitkeep
